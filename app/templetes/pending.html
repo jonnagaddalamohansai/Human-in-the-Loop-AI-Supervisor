@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Supervisor Dashboard</h1>
+
+<h2>Pending Help Requests</h2>
+{% if pending %}
+<table>
+  <tr><th>Customer</th><th>Question</th><th>Action</th></tr>
+  {% for r in pending %}
+  <tr>
+    <td>{{r.customer_name}}</td>
+    <td>{{r.question}}</td>
+    <td>
+      <form action="/supervisor/resolve" method="post">
+        <input type="hidden" name="request_id" value="{{r.id}}" />
+        <input type="text" name="answer" placeholder="Enter your answer..." required />
+        <button type="submit">Resolve</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No pending requests 🎉</p>
+{% endif %}
+
+<h2>Resolved Requests</h2>
+{% if resolved %}
+<table>
+  <tr><th>Customer</th><th>Question</th><th>Answer</th></tr>
+  {% for r in resolved %}
+  <tr>
+    <td>{{r.customer_name}}</td>
+    <td>{{r.question}}</td>
+    <td class="resolved">{{r.resolved_answer}}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No resolved requests yet.</p>
+{% endif %}
+
+<h2>Unresolved Requests</h2>
+{% if unresolved %}
+<table>
+  <tr><th>Customer</th><th>Question</th></tr>
+  {% for r in unresolved %}
+  <tr>
+    <td>{{r.customer_name}}</td>
+    <td class="unresolved">{{r.question}}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No unresolved requests.</p>
+{% endif %}
+{% endblock %}
